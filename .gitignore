@@ -1,0 +1,7 @@
+# 微信开发者工具自动生成的本地私有配置（含本机调试设置），不入库
+project.private.config.json
+
+# 依赖与构建产物
+node_modules/
+miniprogram_npm/
+cloudfunctions/*/node_modules/

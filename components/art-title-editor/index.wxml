@@ -1,0 +1,26 @@
+<!-- 作品名称编辑弹窗 -->
+<view class="mask" wx:if="{{visible}}" catchtap="onCancel" catchtouchmove="noop">
+  <view class="dialog" catchtap="noop">
+
+    <text class="dialog__title">修改作品名称</text>
+
+    <input
+      class="dialog__input"
+      value="{{draft}}"
+      maxlength="{{maxlength}}"
+      focus="{{visible}}"
+      placeholder="请输入作品名称"
+      placeholder-class="dialog__placeholder"
+      confirm-type="done"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+    />
+    <view class="dialog__counter">{{draft.length}} / {{maxlength}}</view>
+
+    <view class="dialog__actions">
+      <view class="dialog__btn dialog__btn--cancel" catchtap="onCancel">取消</view>
+      <view class="dialog__btn dialog__btn--primary" catchtap="onConfirm">保存</view>
+    </view>
+
+  </view>
+</view>

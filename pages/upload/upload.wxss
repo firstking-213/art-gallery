@@ -1,0 +1,190 @@
+/* 上传页样式：批量选图 + 逐张命名 */
+.page {
+  padding: 24rpx 32rpx calc(60rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 头部 ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 4rpx 28rpx;
+}
+
+.header__title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2E2A26;
+}
+
+.header__count {
+  font-size: 24rpx;
+  color: #9A9288;
+}
+
+/* ---------- 空状态选图区 ---------- */
+.picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 520rpx;
+  padding: 24rpx;
+  background-color: #FFFFFF;
+  border: 2rpx dashed #DDD3C6;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.picker__plus {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #F5EDE3;
+  color: #B08968;
+  font-size: 56rpx;
+  font-weight: 300;
+  line-height: 96rpx;
+  text-align: center;
+}
+
+.picker__label {
+  margin-top: 30rpx;
+  font-size: 30rpx;
+  color: #2E2A26;
+}
+
+.picker__hint {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #A9A199;
+}
+
+/* ---------- 批量列表 ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx;
+  margin-bottom: 18rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(64, 48, 32, 0.05);
+}
+
+/* 缩略图：方形，尽量完整展示 */
+.item__thumb {
+  flex-shrink: 0;
+  width: 148rpx;
+  height: 148rpx;
+  border-radius: 8rpx;
+  background-color: #F2EDE5;
+}
+
+.item__body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.item__label {
+  display: block;
+  font-size: 22rpx;
+  color: #A9A199;
+}
+
+.item__input {
+  height: 72rpx;
+  margin-top: 10rpx;
+  padding: 0 18rpx;
+  font-size: 28rpx;
+  color: #2E2A26;
+  background-color: #FAF7F2;
+  border-radius: 8rpx;
+}
+
+.field__placeholder {
+  color: #B8B0A6;
+}
+
+.item__remove {
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: 48rpx;
+  height: 48rpx;
+  margin-left: 8rpx;
+  font-size: 38rpx;
+  line-height: 42rpx;
+  text-align: center;
+  color: #C4B9AB;
+}
+
+/* 继续添加 */
+.add-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104rpx;
+  margin-bottom: 18rpx;
+  background-color: #FFFFFF;
+  border: 2rpx dashed #DDD3C6;
+  border-radius: 16rpx;
+}
+
+.add-more--hover {
+  opacity: 0.75;
+}
+
+.add-more__plus {
+  font-size: 40rpx;
+  font-weight: 300;
+  color: #B08968;
+  margin-right: 12rpx;
+  margin-top: -4rpx;
+}
+
+.add-more__text {
+  font-size: 26rpx;
+  color: #9A9288;
+}
+
+/* ---------- 提交按钮 ---------- */
+.submit {
+  margin-top: 42rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+  background-color: #B08968;
+  border-radius: 48rpx;
+  box-shadow: 0 8rpx 20rpx rgba(176, 137, 104, 0.28);
+}
+
+.submit--hover {
+  opacity: 0.9;
+}
+
+.submit[disabled] {
+  color: #FFFFFF;
+  background-color: #D8C4B0;
+  box-shadow: none;
+}
+
+/* ---------- 底部说明 ---------- */
+.tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 32rpx;
+}
+
+.tip__line {
+  font-size: 22rpx;
+  line-height: 1.9;
+  color: #B4ADA3;
+}

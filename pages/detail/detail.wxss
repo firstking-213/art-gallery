@@ -1,0 +1,92 @@
+/* 详情页样式 */
+.detail {
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+/* 大图：widthFix 自适应高度，背景作为加载占位 */
+.detail__image {
+  display: block;
+  width: 100%;
+  background-color: #F2EDE5;
+}
+
+.detail__info {
+  padding: 36rpx 36rpx 8rpx;
+}
+
+/* 标题行：标题 + 右侧「编辑」小胶囊 */
+.detail__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.detail__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #2E2A26;
+  /* 长标题允许换行，不撑破布局 */
+  word-break: break-all;
+}
+
+.detail__edit {
+  flex-shrink: 0;
+  margin-top: 6rpx;
+  margin-left: 20rpx;
+  padding: 8rpx 24rpx;
+  font-size: 24rpx;
+  line-height: 32rpx;
+  color: #B08968;
+  background-color: #F5EDE3;
+  border-radius: 24rpx;
+}
+
+.detail__edit--hover {
+  opacity: 0.7;
+}
+
+.detail__meta {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #A9A199;
+}
+
+.actions {
+  padding: 44rpx 36rpx 0;
+}
+
+.action {
+  height: 92rpx;
+  line-height: 92rpx;
+  margin-bottom: 24rpx;
+  font-size: 30rpx;
+  border-radius: 46rpx;
+}
+
+.action--ghost {
+  color: #2E2A26;
+  background-color: #FFFFFF;
+  box-shadow: 0 2rpx 10rpx rgba(64, 48, 32, 0.05);
+}
+
+.action--danger {
+  color: #C0553F;
+  background-color: #FFFFFF;
+  box-shadow: 0 2rpx 10rpx rgba(64, 48, 32, 0.05);
+}
+
+.action[disabled] {
+  color: #B4ADA3;
+  background-color: #FFFFFF;
+}
+
+.detail-loading {
+  padding: 200rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: #B4ADA3;
+}

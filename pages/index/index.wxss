@@ -1,0 +1,314 @@
+/* 首页样式：暖白背景 + 两列实体相框 */
+.page {
+  padding: 8rpx 24rpx calc(180rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 头部 ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 4rpx 28rpx;
+}
+
+.header__title {
+  font-size: 40rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: #2E2A26;
+}
+
+.header__count {
+  font-size: 24rpx;
+  color: #9A9288;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+}
+
+/* 本人模式右上角的「管理」入口 */
+.header__manage {
+  margin-left: 20rpx;
+  padding: 6rpx 20rpx;
+  font-size: 24rpx;
+  line-height: 32rpx;
+  color: #9A9288;
+  border: 1rpx solid #E2D9CD;
+  border-radius: 22rpx;
+}
+
+.header__manage--hover {
+  opacity: 0.7;
+}
+
+/* 访客模式下右上角的「我的画作 ›」出口 */
+.header__switch {
+  margin-left: 20rpx;
+  padding: 6rpx 20rpx;
+  font-size: 24rpx;
+  line-height: 32rpx;
+  color: #B08968;
+  background-color: #F5EDE3;
+  border-radius: 22rpx;
+}
+
+.header__switch--hover {
+  opacity: 0.7;
+}
+
+/* ---------- 网格 ---------- */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  /* 负外边距抵消子项的左右内边距，让首尾卡片仍与页面边距对齐 */
+  margin: 0 -10rpx;
+}
+
+.grid__item {
+  /*
+   * 关键：宽度必须是严格的 50%，两个子项正好占满一行。
+   * 不要写成 calc(50% - 10rpx) 再用 margin 补缝——
+   * 341rpx + 341rpx + 20rpx 刚好等于 100%，rpx 换算成 px 取整后
+   * 多出半个像素就会把第二张挤到下一行（真机上的表现）。
+   * 这里改用「50% 宽度 + 内部 padding 制造缝隙」，永不溢出。
+   */
+  width: 50%;
+  padding: 0 10rpx 20rpx;
+  box-sizing: border-box;
+}
+
+/* ---------- 画框 ---------- */
+.frame {
+  background-color: #FFFFFF;
+  border-radius: 14rpx;
+  padding: 12rpx 12rpx 0;
+  /* 极轻投影 + 更轻的贴边投影，做出纸张浮起的层次，不抢画面 */
+  box-shadow: 0 4rpx 16rpx rgba(64, 48, 32, 0.06), 0 1rpx 2rpx rgba(64, 48, 32, 0.04);
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+
+.grid__item:active .frame {
+  transform: scale(0.97);
+}
+
+/* 多选模式：选中画框加一圈暖棕描边 */
+.grid__item--selected .frame {
+  box-shadow: 0 0 0 4rpx #B08968, 0 4rpx 16rpx rgba(64, 48, 32, 0.08);
+}
+
+/* 通用圆形勾选框（画框左上角与底部全选共用） */
+.check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid #D8CFC3;
+  background-color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  line-height: 1;
+  color: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.check--on {
+  background-color: #B08968;
+  border-color: #B08968;
+}
+
+/* 画心左上角的勾选框位置 */
+.check--pos {
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  z-index: 2;
+}
+
+/* 画心：用 padding-bottom 撑出正方形，图片绝对定位铺满 */
+.frame__mat {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%;
+  border-radius: 6rpx;
+  overflow: hidden;
+  background-color: #F2EDE5;
+}
+
+.frame__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 文字区：作品名（整块可点，点了改名） */
+.frame__caption {
+  padding: 18rpx 8rpx 20rpx;
+}
+
+.frame__title {
+  display: block;
+  text-align: center;
+  font-size: 26rpx;
+  line-height: 34rpx;
+  color: #2E2A26;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 按住时的反馈：文字变成强调色 */
+.frame__caption--hover .frame__title {
+  color: #B08968;
+}
+
+/* ---------- 空状态 ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 150rpx 0 0;
+}
+
+.empty__frame {
+  width: 220rpx;
+  height: 220rpx;
+  border: 2rpx dashed #DCD2C4;
+  border-radius: 16rpx;
+  background-color: #FFFFFF;
+}
+
+.empty__text {
+  margin-top: 44rpx;
+  font-size: 30rpx;
+  color: #2E2A26;
+}
+
+.empty__hint {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #A9A199;
+}
+
+.empty__btn {
+  margin-top: 48rpx;
+  padding: 0 60rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  color: #FFFFFF;
+  background-color: #B08968;
+  border-radius: 40rpx;
+}
+
+/* ---------- 状态提示 ---------- */
+.loading-tip {
+  padding: 24rpx 0 12rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #B4ADA3;
+}
+
+/* ---------- 悬浮上传按钮 ---------- */
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(56rpx + env(safe-area-inset-bottom));
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #B08968;
+  box-shadow: 0 8rpx 24rpx rgba(176, 137, 104, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.fab--hover {
+  transform: scale(0.94);
+}
+
+.fab__plus {
+  font-size: 56rpx;
+  font-weight: 300;
+  line-height: 1;
+  color: #FFFFFF;
+  /* 视觉居中微调，避免加号偏上 */
+  margin-top: -6rpx;
+}
+
+/* ---------- 多选模式底部操作栏 ---------- */
+.batch-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: 18rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+  background-color: #FFFFFF;
+  border-top: 1rpx solid #EAE3D9;
+  box-shadow: 0 -4rpx 20rpx rgba(64, 48, 32, 0.08);
+}
+
+.batch-bar__all {
+  display: flex;
+  align-items: center;
+}
+
+.batch-bar__all--hover {
+  opacity: 0.7;
+}
+
+.batch-bar__all-text {
+  margin-left: 12rpx;
+  font-size: 26rpx;
+  color: #2E2A26;
+}
+
+.batch-bar__count {
+  margin-left: auto;
+  margin-right: 20rpx;
+  font-size: 24rpx;
+  color: #9A9288;
+}
+
+.batch-bar__actions {
+  display: flex;
+  align-items: center;
+}
+
+.batch-bar__cancel {
+  padding: 12rpx 20rpx;
+  font-size: 26rpx;
+  color: #9A9288;
+}
+
+.batch-bar__cancel--hover {
+  opacity: 0.7;
+}
+
+.batch-bar__delete {
+  padding: 12rpx 32rpx;
+  font-size: 26rpx;
+  color: #FFFFFF;
+  background-color: #C06A5B;
+  border-radius: 32rpx;
+}
+
+.batch-bar__delete--disabled {
+  opacity: 0.4;
+}
+
+.batch-bar__delete--hover {
+  opacity: 0.85;
+}

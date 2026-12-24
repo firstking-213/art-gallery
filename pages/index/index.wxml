@@ -1,0 +1,133 @@
+<!-- 首页：两列画框网格（mine = 我的画作 / guest = TA 的画作） -->
+<view class="page">
+
+  <!-- 头部：标题 + 作品总数（访客模式右上角可切回自己的画册） -->
+  <view class="header">
+    <text class="header__title">{{mode === 'guest' ? 'TA 的画作' : '我的画作'}}</text>
+    <view class="header__right">
+      <text class="header__count" wx:if="{{total > 0}}">共 {{total}} 幅</text>
+      <!-- 本人模式：进入批量删除多选 -->
+      <view
+        class="header__manage"
+        wx:if="{{mode === 'mine' && !selecting && list.length > 0}}"
+        hover-class="header__manage--hover"
+        bindtap="enterSelectMode"
+      >管理</view>
+      <view
+        class="header__switch"
+        wx:if="{{mode === 'guest'}}"
+        hover-class="header__switch--hover"
+        bindtap="switchToMine"
+      >我的画作 ›</view>
+    </view>
+  </view>
+
+  <!-- 访客模式：画册打不开（作品已删 / 作者未开放） -->
+  <view class="empty" wx:if="{{mode === 'guest' && loadError}}">
+    <view class="empty__frame"></view>
+    <text class="empty__text">画册打不开</text>
+    <text class="empty__hint">{{loadError}}</text>
+  </view>
+
+  <!-- 空状态：还没有画作 -->
+  <view
+    class="empty"
+    wx:if="{{!loading && !loadError && list.length === 0}}"
+  >
+    <view class="empty__frame"></view>
+    <text class="empty__text">{{mode === 'guest' ? '还没挂上作品' : '还没有作品'}}</text>
+    <text class="empty__hint">
+      {{mode === 'guest' ? '这位作者的画墙还是空的' : '上传第一幅画，让它挂在这面墙上'}}
+    </text>
+    <button
+      class="empty__btn"
+      wx:if="{{mode === 'mine'}}"
+      hover-class="none"
+      bindtap="goUpload"
+    >上传画作</button>
+  </view>
+
+  <!-- 网格：每个格子是一个画框（上图下名） -->
+  <view class="grid" wx:if="{{list.length > 0}}">
+    <view
+      class="grid__item {{item._selected ? 'grid__item--selected' : ''}}"
+      wx:for="{{list}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="goDetail"
+    >
+      <view class="frame">
+        <!-- 卡纸留白 + 图片，1:1 方形画心 -->
+        <view class="frame__mat">
+          <image
+            class="frame__image"
+            src="{{mode === 'guest' ? item.tempUrl : item.fileID}}"
+            mode="aspectFill"
+            lazy-load
+          />
+          <!-- 多选模式：左上角勾选标记 -->
+          <view
+            class="check check--pos {{item._selected ? 'check--on' : ''}}"
+            wx:if="{{selecting}}"
+          >
+            <text wx:if="{{item._selected}}">✓</text>
+          </view>
+        </view>
+        <!-- 下方文字区：作品名称（本人可点改名；访客点击进详情） -->
+        <view
+          class="frame__caption"
+          hover-class="frame__caption--hover"
+          data-id="{{item._id}}"
+          data-title="{{item.title}}"
+          catchtap="onCaptionTap"
+        >
+          <text class="frame__title">{{item.title}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 状态提示 -->
+  <view class="loading-tip" wx:if="{{loading}}">正在加载…</view>
+  <view class="loading-tip" wx:if="{{!loading && !hasMore && list.length > 0}}">— 已经到底了 —</view>
+
+  <!-- 右下角悬浮上传按钮：访客模式 / 多选模式不显示 -->
+  <view
+    class="fab"
+    wx:if="{{mode === 'mine' && !selecting}}"
+    hover-class="fab--hover"
+    bindtap="goUpload"
+  >
+    <text class="fab__plus">+</text>
+  </view>
+
+  <!-- 多选模式底部操作栏 -->
+  <view class="batch-bar" wx:if="{{selecting}}">
+    <view class="batch-bar__all" hover-class="batch-bar__all--hover" bindtap="toggleSelectAll">
+      <view class="check {{allSelected ? 'check--on' : ''}}">
+        <text wx:if="{{allSelected}}">✓</text>
+      </view>
+      <text class="batch-bar__all-text">{{allSelected ? '取消全选' : '全选'}}</text>
+    </view>
+    <text class="batch-bar__count">已选 {{selectedCount}} 幅</text>
+    <view class="batch-bar__actions">
+      <text class="batch-bar__cancel" hover-class="batch-bar__cancel--hover" bindtap="exitSelectMode">取消</text>
+      <view
+        class="batch-bar__delete {{selectedCount === 0 || deleting ? 'batch-bar__delete--disabled' : ''}}"
+        hover-class="batch-bar__delete--hover"
+        bindtap="onDeleteSelected"
+      >删除</view>
+    </view>
+  </view>
+
+  <!-- 作品名称编辑弹窗（与详情页共用同一组件） -->
+  <art-title-editor
+    wx:if="{{mode === 'mine'}}"
+    visible="{{editing}}"
+    value="{{editingTitle}}"
+    maxlength="{{maxLen}}"
+    bind:confirm="onEditConfirm"
+    bind:cancel="closeEditor"
+  />
+
+</view>

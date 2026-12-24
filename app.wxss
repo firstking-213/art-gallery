@@ -1,0 +1,26 @@
+/**
+ * 全局样式
+ * 配色（实体相框 · 暖白纸感）：
+ *   页面背景 #FAF7F2  画框卡片 #FFFFFF
+ *   主文字   #2E2A26  次要文字 #9A9288 / #A9A199
+ *   强调色   #B08968（暖棕，用于悬浮按钮、提交按钮、选中态）
+ */
+page {
+  background-color: #FAF7F2;
+  color: #2E2A26;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+input,
+button,
+image {
+  box-sizing: border-box;
+}
+
+/* 去掉原生 button 的 1px 描边，方便自定义圆角按钮 */
+button::after {
+  border: none;
+}

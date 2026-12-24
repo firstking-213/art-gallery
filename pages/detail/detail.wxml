@@ -1,0 +1,52 @@
+<!-- 详情页：大图 + 作品信息 + 操作（readonly 时隐藏编辑与删除） -->
+<view class="detail" wx:if="{{art}}">
+
+  <!-- 大图：点击全屏预览 -->
+  <image
+    class="detail__image"
+    src="{{readonly ? art.tempUrl : art.fileID}}"
+    mode="widthFix"
+    bindtap="previewImage"
+  />
+
+  <!-- 作品信息：本人可在标题右侧点「编辑」改名 -->
+  <view class="detail__info">
+    <view class="detail__head">
+      <text class="detail__title">{{art.title}}</text>
+      <view
+        class="detail__edit"
+        wx:if="{{!readonly}}"
+        hover-class="detail__edit--hover"
+        bindtap="openEditor"
+      >编辑</view>
+    </view>
+    <text class="detail__meta" wx:if="{{createdAtText}}">上传于 {{createdAtText}}</text>
+  </view>
+
+  <!-- 操作 -->
+  <view class="actions">
+    <button class="action action--ghost" hover-class="none" bindtap="saveToAlbum">保存到相册</button>
+    <button
+      class="action action--danger"
+      wx:if="{{!readonly}}"
+      hover-class="none"
+      loading="{{deleting}}"
+      disabled="{{deleting}}"
+      bindtap="onDelete"
+    >删除作品</button>
+  </view>
+
+  <!-- 作品名称编辑弹窗（与首页共用同一组件） -->
+  <art-title-editor
+    wx:if="{{!readonly}}"
+    visible="{{editing}}"
+    value="{{art.title}}"
+    maxlength="{{maxLen}}"
+    bind:confirm="onEditConfirm"
+    bind:cancel="closeEditor"
+  />
+
+</view>
+
+<!-- 加载中 -->
+<view class="detail-loading" wx:if="{{loading}}">正在加载…</view>

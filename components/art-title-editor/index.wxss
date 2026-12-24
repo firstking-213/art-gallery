@@ -1,0 +1,79 @@
+/* 编辑弹窗：与首页画框同一套暖白 / 暖棕色板 */
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60rpx;
+  background-color: rgba(46, 42, 38, 0.42);
+}
+
+.dialog {
+  width: 100%;
+  padding: 44rpx 40rpx 32rpx;
+  background-color: #FFFDFA;
+  border-radius: 24rpx;
+  box-shadow: 0 20rpx 60rpx rgba(64, 48, 32, 0.18);
+}
+
+.dialog__title {
+  display: block;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2E2A26;
+}
+
+.dialog__input {
+  height: 96rpx;
+  margin-top: 36rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #2E2A26;
+  background-color: #FFFFFF;
+  /* 用描边代替输入框自带的 inset 阴影，视觉更轻 */
+  border: 2rpx solid #EFE8DE;
+  border-radius: 12rpx;
+}
+
+.dialog__placeholder {
+  color: #B8B0A6;
+}
+
+.dialog__counter {
+  margin-top: 12rpx;
+  padding-right: 4rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: #B8B0A6;
+}
+
+.dialog__actions {
+  display: flex;
+  margin-top: 36rpx;
+}
+
+.dialog__btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+}
+
+.dialog__btn--cancel {
+  margin-right: 20rpx;
+  color: #7A736A;
+  background-color: #F2EDE5;
+}
+
+.dialog__btn--primary {
+  color: #FFFFFF;
+  background-color: #B08968;
+}

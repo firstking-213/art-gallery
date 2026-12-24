@@ -1,0 +1,9 @@
+{
+  "name": "getAlbum",
+  "version": "1.0.0",
+  "description": "分享画册云函数：管理员权限读取作者画作并返回临时图片链接",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的画作",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#FAF7F2",
+  "usingComponents": {
+    "art-title-editor": "/components/art-title-editor/index"
+  }
+}

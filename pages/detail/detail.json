@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "作品详情",
+  "navigationBarBackgroundColor": "#FAF7F2",
+  "backgroundColor": "#FAF7F2",
+  "usingComponents": {
+    "art-title-editor": "/components/art-title-editor/index"
+  }
+}

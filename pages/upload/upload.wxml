@@ -1,0 +1,66 @@
+<!-- 上传页：批量选择图片 + 逐张填写作品名 -->
+<view class="page">
+
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header__title">上传作品</text>
+    <text class="header__count" wx:if="{{items.length > 0}}">已选 {{items.length}} / {{batchMax}} 张</text>
+  </view>
+
+  <!-- 空状态：虚线大选图区 -->
+  <view class="picker" wx:if="{{items.length === 0}}" hover-class="none" bindtap="chooseImage">
+    <view class="picker__plus">+</view>
+    <text class="picker__label">从相册选择画作</text>
+    <text class="picker__hint">可一次多选，最多 {{batchMax}} 张 · 支持 JPG / PNG</text>
+  </view>
+
+  <!-- 已选列表：缩略图 + 作品名 + 删除 -->
+  <view class="list" wx:if="{{items.length > 0}}">
+    <view class="item" wx:for="{{items}}" wx:key="key" wx:for-index="index">
+      <image class="item__thumb" src="{{item.localPath}}" mode="aspectFill" />
+
+      <view class="item__body">
+        <text class="item__label">作品 {{index + 1}}</text>
+        <input
+          class="item__input"
+          value="{{item.title}}"
+          maxlength="{{maxLen}}"
+          placeholder="请填写作品名称"
+          placeholder-class="field__placeholder"
+          confirm-type="done"
+          data-index="{{index}}"
+          bindinput="onTitleInput"
+        />
+      </view>
+
+      <view class="item__remove" data-index="{{index}}" catchtap="removeItem">×</view>
+    </view>
+
+    <!-- 继续添加 -->
+    <view
+      class="add-more"
+      wx:if="{{items.length < batchMax && !submitting}}"
+      hover-class="add-more--hover"
+      bindtap="chooseImage"
+    >
+      <text class="add-more__plus">+</text>
+      <text class="add-more__text">继续添加（还可加 {{batchMax - items.length}} 张）</text>
+    </view>
+  </view>
+
+  <!-- 提交 -->
+  <button
+    class="submit"
+    wx:if="{{items.length > 0}}"
+    hover-class="submit--hover"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+    bindtap="onSubmit"
+  >{{submitText}}</button>
+
+  <view class="tip">
+    <text class="tip__line">多张图片会依次上传，每张对应一个作品名称</text>
+    <text class="tip__line">图片存入云存储，作品名存入云数据库</text>
+  </view>
+
+</view>
